@@ -36,8 +36,6 @@ nav a.active{color:#ffd9ae;font-weight:700}
 #topBtn{position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;border:none;background:#274156;color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px);transition:all .4s ease;z-index:60;box-shadow:0 8px 20px rgba(39,65,86,.35)}
 #topBtn.show{opacity:1;pointer-events:auto;transform:none}
 #topBtn:hover{background:#e08a4c;transform:translateY(-3px)}
-.snow{position:fixed;top:-10px;border-radius:50%;background:#fff;opacity:.75;pointer-events:none;z-index:40;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(105vh) translateX(4vw);opacity:0}}
 .mood p{transition:opacity 1s ease,transform 1s ease}
 </style></head><body>
 <header><div><h1>2024 富士山男人行</h1><p>2024 年 8 月 28 日–9 月 1 日 · 富士山登頂 · 橫濱慶功 · 照片 300 張</p></div></header>
@@ -83,8 +81,4 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.
 secs.forEach(s=>io2.observe(s));
 // back to top
 const tb=document.createElement('button');tb.id='topBtn';tb.textContent='↑';tb.title='回到頂部';tb.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(tb);
-// gentle snow
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- setInterval(()=>{const d=document.createElement('div');d.className='snow';const sz=3+Math.random()*5;d.style.width=d.style.height=sz+'px';d.style.left=Math.random()*100+'vw';d.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),15000)},650);
-}
 </script></body></html>
