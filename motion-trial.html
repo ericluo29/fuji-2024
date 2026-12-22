@@ -22,6 +22,23 @@ nav a:hover{color:#ffd9ae;letter-spacing:1px}
 #lb img{animation:zoomin .35s cubic-bezier(.2,.7,.2,1)}
 @keyframes zoomin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}figure,section h2,section .date,section>p{opacity:1;transform:none}}
+
+/* Motion trial v2 */
+header div{transition:transform .1s linear}
+section h2{position:relative;display:inline-block}
+section h2::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:0;background:linear-gradient(90deg,#e08a4c,#274156);transition:width 1s cubic-bezier(.2,.7,.2,1) .2s}
+section h2.in::after{width:100%}
+.grid{perspective:900px}
+figure{transform-style:preserve-3d;will-change:transform}
+figcaption{transition:transform .45s ease,color .45s ease}
+figure:hover figcaption{transform:translateY(-2px);color:#274156}
+nav a.active{color:#ffd9ae;font-weight:700}
+#topBtn{position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;border:none;background:#274156;color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px);transition:all .4s ease;z-index:60;box-shadow:0 8px 20px rgba(39,65,86,.35)}
+#topBtn.show{opacity:1;pointer-events:auto;transform:none}
+#topBtn:hover{background:#e08a4c;transform:translateY(-3px)}
+.snow{position:fixed;top:-10px;border-radius:50%;background:#fff;opacity:.75;pointer-events:none;z-index:40;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) translateX(4vw);opacity:0}}
+.mood p{transition:opacity 1s ease,transform 1s ease}
 </style></head><body>
 <header><div><h1>2024 富士山男人行</h1><p>2024 年 8 月 28 日–9 月 1 日 · 富士山登頂 · 橫濱慶功 · 照片 300 張</p></div></header>
 <nav><a href="#c1">出發</a><a href="#c2">登山</a><a href="#c3">登頂</a><a href="#c4">橫濱</a><a href="#c5">返程</a><a href="#mood">心情寫照</a></nav>
@@ -50,4 +67,24 @@ addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('figure').forEach((f,i)=>{f.style.transitionDelay=(i%4)*70+'ms';io.observe(f)});
 document.querySelectorAll('section h2,section .date,section>p').forEach(el=>io.observe(el));
+</script>
+<script>
+// hero parallax
+const hd=document.querySelector('header div');
+addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight)hd.style.transform='translateY('+(y*.28)+'px)';document.getElementById('topBtn').classList.toggle('show',y>700)},{passive:true});
+// 3D tilt on photos
+document.querySelectorAll('figure').forEach(f=>{
+ f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.transform='translateY(-6px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)'});
+ f.addEventListener('pointerleave',()=>f.style.transform='');
+});
+// nav active highlight
+const secs=[...document.querySelectorAll('section[id]')],links=[...document.querySelectorAll('nav a')];
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-35% 0px -55% 0px'});
+secs.forEach(s=>io2.observe(s));
+// back to top
+const tb=document.createElement('button');tb.id='topBtn';tb.textContent='↑';tb.title='回到頂部';tb.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(tb);
+// gentle snow
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ setInterval(()=>{const d=document.createElement('div');d.className='snow';const sz=3+Math.random()*5;d.style.width=d.style.height=sz+'px';d.style.left=Math.random()*100+'vw';d.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),15000)},650);
+}
 </script></body></html>
